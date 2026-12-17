@@ -161,3 +161,49 @@ body {
     @apply font-sans;
   }
 }
+
+@theme {
+
+  --color-grey-25: #fafafa;
+  --color-grey-50: #f2f2f2;
+  --color-grey-100: #e4e4e4;
+  --color-grey-200: #c8c8c8;
+
+  --color-grey-300: #adadad;
+  --color-grey-400: #919191;
+  --color-grey-500: #767676;
+  --color-grey-600: #5e5e5e;
+
+  --color-grey-700: #474747;
+  --color-grey-800: #2f2f2f;
+  --color-grey-900: #181818;
+
+  --color-purple-50: #f0ebff;
+  --color-purple-100: #e1d6ff;
+  --color-purple-200: #c3adff;
+  --color-purple-300: #a485ff;
+
+  --color-purple-400: #865cff;
+  --color-purple-500: #6833ff;
+  --color-purple-600: #5329cc;
+  --color-purple-700: #3e1f99;
+
+  --color-purple-800: #2a1466;
+  --color-purple-900: #150a33;
+  --font-title: "Inter", system-ui, sans-serif;
+}
+
+@utility ts-title { font-family: var(--font-title); font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.02em; }
+@utility ts-h5 { font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -0.02em; }
+@utility ts-lg { font-family: var(--font-title); font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.03em; }
+@utility ts-md { font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: -0.03em; }
+@utility ts-md-bold { font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.03em; }
+@utility ts-sm { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -0.02em; }
+@utility ts-sm-bold { font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.03em; }
+@utility ts-xs { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: -0.01em; }
+@utility ts-2xs { font-size: 10px; line-height: 14px; font-weight: 500; letter-spacing: -0.01em; }
+
+.v2 {
+  color: var(--color-grey-900);
+  color-scheme: light;
+}

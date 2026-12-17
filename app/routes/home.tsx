@@ -1,5 +1,5 @@
 import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
+import Landing from "~/components/landing/redesign-home";
 
 const SITE_URL = "https://applywithiris.com";
 const TITLE = "Iris Apply — Automated Job Applications";
@@ -26,5 +26,5 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Home() {
-  return <Welcome />;
+  return <Landing />;
 }
