@@ -10,6 +10,10 @@ import {
 import type { Route } from "./+types/root";
 import { NotFound } from "./components/landing/not-found";
 import { FernoProvider } from "./components/FernoProvider";
+import "@fontsource-variable/inter";
+import "@fontsource/open-runde/latin-500.css";
+import "@fontsource/open-runde/latin-600.css";
+import "@fontsource/open-runde/latin-700.css";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
@@ -23,7 +27,7 @@ export const links: Route.LinksFunction = () => [
   },
   {
     rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
+    href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap",
   },
 ];
 

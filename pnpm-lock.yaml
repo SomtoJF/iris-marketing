@@ -14,9 +14,18 @@ importers:
       '@fernohq/analytics-next':
         specifier: ^2.0.1
         version: 2.0.1
+      '@fontsource-variable/inter':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/open-runde':
+        specifier: 5.3.0
+        version: 5.3.0
       '@gsap/react':
         specifier: ^2.1.2
         version: 2.1.2(gsap@3.15.0)(react@19.3.0)
+      '@mingcute/react':
+        specifier: 3.1.0
+        version: 3.1.0(react@19.3.0)
       '@radix-ui/react-icons':
         specifier: ^1.3.2
         version: 1.3.2(react@19.3.0)
@@ -473,6 +482,12 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
+  '@fontsource-variable/inter@5.3.1':
+    resolution: {integrity: sha512-McJ04rv2/XRd98ijTMKdCTKTDn3DLEiKQ3ZwZ2/DZ+SZPLDVyBkmECYEOV322SwIljiiUzis+IZ6NxZ7+bUPQQ==}
+
+  '@fontsource/open-runde@5.3.0':
+    resolution: {integrity: sha512-htjSGuJ/cq2DARGqEvXhkghhRXxIz3gzw+tbB0xt6zidL0mvDrR/VQCfDeCCw7wp0x5ar6dTLWD5iOF0EDqaGA==}
+
   '@gsap/react@2.1.2':
     resolution: {integrity: sha512-JqliybO1837UcgH2hVOM4VO+38APk3ECNrsuSM4MuXp+rbf+/2IG2K1YJiqfTcXQHH7XlA0m3ykniFYstfq0Iw==}
     peerDependencies:
@@ -508,6 +523,14 @@ packages:
   '@lukeed/uuid@2.0.1':
     resolution: {integrity: sha512-qC72D4+CDdjGqJvkFMMEAtancHUQ7/d/tAiHf64z8MopFDmcrtbcJuerDtFceuAfQJ2pDSfCKCtbqoGBNnwg0w==}
     engines: {node: '>=8'}
+
+  '@mingcute/icons@3.1.0':
+    resolution: {integrity: sha512-9fpEAhFIDL2s0jDeO6YHi4pdzdKbXsEd1ltBEstftpcXPeFO2xRXCbywqVbC7dEv+wZoOjP5Zy89pV7khiBMIw==}
+
+  '@mingcute/react@3.1.0':
+    resolution: {integrity: sha512-6hqAz/Nfz4YffC1ohOAdITPaimCVUxhh4OtvHfsLTrvMPF206LTEnE50UP0vL3nvCZYzIR25HTTfl4RrpdxI9Q==}
+    peerDependencies:
+      react: ^18.0.0 || ^19.0.0
 
   '@mjackson/node-fetch-server@0.2.0':
     resolution: {integrity: sha512-EMlH1e30yzmTpGLQjlFmaDAjyOeZhng1/XCd7DExR8PNAnG/G1tyruZxEoUe11ClnwGhGrtsdnyyUx1frSzjng==}
@@ -3345,6 +3368,10 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
+  '@fontsource-variable/inter@5.3.1': {}
+
+  '@fontsource/open-runde@5.3.0': {}
+
   '@gsap/react@2.1.2(gsap@3.15.0)(react@19.3.0)':
     dependencies:
       gsap: 3.15.0
@@ -3378,6 +3405,13 @@ snapshots:
   '@lukeed/uuid@2.0.1':
     dependencies:
       '@lukeed/csprng': 1.1.0
+
+  '@mingcute/icons@3.1.0': {}
+
+  '@mingcute/react@3.1.0(react@19.3.0)':
+    dependencies:
+      '@mingcute/icons': 3.1.0
+      react: 19.3.0
 
   '@mjackson/node-fetch-server@0.2.0': {}
 

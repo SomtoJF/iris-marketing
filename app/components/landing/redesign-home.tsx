@@ -1,10 +1,11 @@
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import * as I from "./redesign-icons";
 import { cn } from "~/lib/utils";
 import { DemoScreen, demoViews } from "./redesign-demo";
-import { Confidence, Detail, Logo, Pill, Rise, APP_STATUS, MAIL } from "./redesign-ui";
+import { Confidence, Detail, Logo, Pill, Rise, useLoop, APP_STATUS, MAIL } from "./redesign-ui";
+import { ProductShot } from "./redesign-product-shot";
 import { APP_URL, CHROME_URL, LandingFooter, LandingNav } from "./redesign-shell";
 
 // ---------- Small pieces
@@ -90,25 +91,6 @@ function Hero() {
         </motion.div>
       </div>
     </section>
-  );
-}
-
-// ---------- The product shot: the real Matches page, using itself
-
-/** Runs `step` every `ms` while `on`. */
-function useLoop(step: () => void, ms: number, on: boolean) {
-  const ref = useRef(step);
-  useEffect(() => { ref.current = step; }, [step]);
-  useEffect(() => { if (!on) return; const t = setInterval(() => ref.current(), ms); return () => clearInterval(t); }, [ms, on]);
-}
-
-function ProductShot() {
-  return (
-    <Rise className="relative mx-auto mt-16 max-w-[1200px] px-5 sm:px-8">
-      <div className="rounded-[24px] bg-grey-50/70 p-2 ring-1 ring-grey-100 sm:p-3">
-        <DemoScreen view="matches" sidebar animate />
-      </div>
-    </Rise>
   );
 }
 
@@ -337,9 +319,9 @@ function Live() {
         <ul className="px-6 py-6 sm:px-10">
           {WALKTHROUGHS.map(({ view, title, copy }, index) => (
             <li key={view} className="border-b border-grey-100 last:border-0">
-              <button type="button" aria-expanded={open === index} onClick={() => setOpen(index)} className="w-full py-5 text-left text-[26px] tracking-tight">{title}</button>
+              <button type="button" aria-expanded={open === index} onClick={() => setOpen(index)} className={cn("w-full py-5 text-left font-[family-name:var(--font-title)] text-[26px] font-medium leading-8 tracking-[-0.03em] transition-colors", open === index ? "text-grey-900" : "text-grey-300 hover:text-grey-600")}>{title}</button>
               {open === index && <div className="pb-6">
-                <p className="ts-md mb-4 text-grey-600">{copy}</p>
+                <p className="ts-md mb-4 max-w-[420px] font-normal tracking-[-0.01em] text-grey-500">{copy}</p>
                 <Link to={`/demo?to=/${view}`} className={DARK}>Open {title.toLowerCase()}<I.ArrowRight /></Link>
               </div>}
             </li>
@@ -386,18 +368,85 @@ function Trust() {
   );
 }
 
+const PRICING_PLANS = [
+  {
+    name: "Free",
+    price: "₦0",
+    blurb: "Try Iris on a few roles.",
+    features: [
+      "10 applications a month",
+      "Apply by link and job search",
+      "Application tracker with receipts",
+      "Cover letters",
+      "Answer bank",
+      "Chrome extension",
+    ],
+  },
+  {
+    name: "Pro",
+    price: "₦X",
+    blurb: "For an active search.",
+    features: [
+      "300 applications a month",
+      "Autopilot: daily matches you approve",
+      "Inbox sync for replies",
+      "Interviews with prep sheets",
+      "Everything in Free",
+    ],
+  },
+  {
+    name: "Max",
+    price: "₦X",
+    blurb: "When you need volume, safely.",
+    features: [
+      "1,000 applications a month",
+      "Auto-send strong matches",
+      "A tailored resume for each role",
+      "Priority in the apply queue",
+      "Everything in Pro",
+    ],
+  },
+];
+
+function PricingCard({ plan }: { plan: (typeof PRICING_PLANS)[number] }) {
+  const pro = plan.name === "Pro";
+  return (
+    <div className={cn("flex flex-col gap-4 rounded-[16px] border p-5", pro ? "border-purple-300 bg-purple-50/40" : "border-grey-100 bg-white")}>
+      <div className="flex items-center gap-2">
+        <h3 className="ts-md-bold text-grey-900">{plan.name}</h3>
+        {pro && <Pill tone="purple">Most picked</Pill>}
+      </div>
+      <div>
+        <span className="ts-title tabular-nums text-grey-900">{plan.price}</span>
+        <span className="ts-sm text-grey-400"> / month</span>
+      </div>
+      <p className="ts-sm text-grey-500">{plan.blurb}</p>
+      <ul className="flex flex-col gap-2">
+        {plan.features.map((feature) => (
+          <li key={feature} className="ts-sm flex gap-2 text-grey-600">
+            <I.CheckFill aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-green-600" />
+            {feature}
+          </li>
+        ))}
+      </ul>
+      {plan.name === "Free" ? (
+        <a href={`${APP_URL}/signup`} className={cn(OUTLINE, "mt-auto w-full")}>Start free</a>
+      ) : (
+        <button type="button" disabled className={cn(BTN, "mt-auto w-full cursor-not-allowed opacity-60 active:scale-100", pro ? "bg-grey-900 text-white" : "border border-grey-100 bg-white text-grey-900")}>
+          Coming soon
+        </button>
+      )}
+    </div>
+  );
+}
+
 function PricingSection({ id, className }: { id?: string; className?: string }) {
   return (
-    <section id={id} className={cn("mx-auto max-w-[1200px] px-5 pt-36 sm:px-8", className)}>
-      <div className="mx-auto max-w-lg">
-        <Head title="Pricing" lead="All current Iris features are free." />
-        <Rise className="grid gap-5 rounded-[16px] border border-grey-100 bg-white p-6">
-          <h2 className="ts-md-bold">Free</h2>
-          <p className="text-4xl font-semibold tracking-tight">$0</p>
-          <a href={`${APP_URL}/signup`} className={DARK}>Start free<I.ArrowRight /></a>
-        </Rise>
-        <p className="ts-sm mt-5 text-grey-600">Pro and Max are coming soon.</p>
-      </div>
+    <section id={id} className={cn("mx-auto max-w-[1200px] scroll-mt-20 px-5 pt-36 sm:px-8", className)}>
+      <Head title="Pricing" lead="All current Iris features are free." />
+      <Rise className="grid grid-cols-1 gap-3 md:grid-cols-3">
+        {PRICING_PLANS.map((plan) => <PricingCard key={plan.name} plan={plan} />)}
+      </Rise>
     </section>
   );
 }

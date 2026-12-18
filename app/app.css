@@ -6,7 +6,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
   --color-cream: oklch(0.983 0.006 85);
@@ -40,7 +40,6 @@ body {
 
 @theme inline {
   --font-heading: var(--font-sans);
-  --font-sans: "Inter", sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -190,7 +189,14 @@ body {
 
   --color-purple-800: #2a1466;
   --color-purple-900: #150a33;
-  --font-title: "Inter", system-ui, sans-serif;
+  --color-green-50: #eafaee;
+  --color-green-600: #26a646;
+  --color-red-500: #ff5838;
+  --color-orange-50: #fff5ed;
+  --color-orange-600: #cc7a37;
+  --color-yellow-400: #f7b13c;
+  --color-yellow-500: #f59e0b;
+  --font-title: "Open Runde", var(--font-sans);
 }
 
 @utility ts-title { font-family: var(--font-title); font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.02em; }
@@ -206,4 +212,10 @@ body {
 .v2 {
   color: var(--color-grey-900);
   color-scheme: light;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  font-feature-settings: "cv11", "ss03";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
