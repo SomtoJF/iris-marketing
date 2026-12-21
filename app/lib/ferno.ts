@@ -1,8 +1,8 @@
 type AnalyticsClient = {
-  load(settings: unknown, options?: unknown): AnalyticsClient;
-  track(name: string, properties?: Record<string, string>): Promise<unknown>;
-  page(properties?: Record<string, string>): Promise<unknown>;
-  trackLink(elements: Element[], name: string): Promise<unknown>;
+  load(settings: unknown, options?: unknown): AnalyticsClient & PromiseLike<unknown>;
+  track?: (name: string, properties?: Record<string, string>) => Promise<unknown>;
+  page?: (properties?: Record<string, string>) => Promise<unknown>;
+  trackLink?: (elements: Element[], name: string) => Promise<unknown>;
 };
 
 const writeKey = import.meta.env.VITE_FERNO_WRITE_KEY as string | undefined;
@@ -20,7 +20,7 @@ function loadFerno() {
 
   analyticsPromise ??= import("@fernohq/analytics-next").then(({ AnalyticsBrowser }) => {
     const analytics = new AnalyticsBrowser();
-    analytics.load(
+    return analytics.load(
       {
         writeKey,
         cdnSettings: {
@@ -40,11 +40,25 @@ function loadFerno() {
           "Segment.io": { apiHost, apiPath, authMode: "bearer" },
         },
       },
-    );
-    return analytics as AnalyticsClient;
-  });
+    ).then(() => analytics as AnalyticsClient);
+  }).catch(() => undefined);
 
   return analyticsPromise;
+}
+
+function safelyCall(
+  analytics: AnalyticsClient | undefined,
+  method: keyof AnalyticsClient,
+  ...args: unknown[]
+) {
+  const fn = analytics?.[method];
+  if (typeof fn !== "function") return;
+  try {
+    const callable = fn as (...args: unknown[]) => unknown;
+    void Promise.resolve(callable.apply(analytics, args)).catch(() => undefined);
+  } catch {
+    // Analytics must never interrupt the user workflow.
+  }
 }
 
 export function initializeFerno() {
@@ -56,7 +70,7 @@ export function trackCanonicalPage(pathname: string) {
   lastPage = pathname;
   const canonicalUrl = new URL(pathname, "https://applywithiris.com").toString();
   void loadFerno().then((analytics) =>
-    analytics?.page({ canonical_url: canonicalUrl, path: pathname }),
+    safelyCall(analytics, "page", { canonical_url: canonicalUrl, path: pathname }),
   );
 }
 
@@ -70,6 +84,6 @@ export function trackMarketingLinks() {
       trackedLinks.add(link);
       return true;
     });
-    if (links.length) void analytics.trackLink(links, "link_clicked");
+    if (links.length) safelyCall(analytics, "trackLink", links, "link_clicked");
   });
 }
